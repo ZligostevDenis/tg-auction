@@ -50,27 +50,43 @@ const esc = (value) =>
     }
   });
 
+// Абсолютный базовый адрес ассетов. Важно: даже если Telegram открыл /tg-auction
+// без завершающего слэша, картинки должны браться из /tg-auction/images/, а не из /images/.
+function resolveAssetBase() {
+  try {
+    const url = new URL(window.location.href);
+    let pathname = url.pathname;
+    if (!pathname.endsWith('/')) pathname += '/';
+    if (/\.github\.io$/i.test(url.hostname) && pathname === '/') {
+      pathname = '/tg-auction/';
+    }
+    return `${url.origin}${pathname}`;
+  } catch {
+    return 'https://zligostevdenis.github.io/tg-auction/';
+  }
+}
+const ASSET_BASE = resolveAssetBase();
+
 // Абсолютный URL картинки + версия, чтобы обойти кэш старых неудачных загрузок в WebView Telegram.
+// PNG — основной формат (надёжнее в WebView Telegram), SVG остаётся запасным вариантом.
 function imageUrl(path) {
   const raw = String(path || '');
   if (!raw) return '';
   try {
-    if (/^https?:\/\//i.test(raw)) {
-      const url = new URL(raw);
-      url.searchParams.set('v', '2');
-      return url.href;
+    const url = /^https?:\/\//i.test(raw)
+      ? new URL(raw)
+      : new URL(raw.replace(/^\/+/, ''), ASSET_BASE);
+    if (/\.svg$/i.test(url.pathname)) {
+      url.pathname = url.pathname.replace(/\.svg$/i, '.png');
     }
-    // Пути вроде /images/gpu.svg или images/gpu.svg работают и в корне, и в подпапке GitHub Pages.
-    const base = new URL('./', window.location.href);
-    const url = new URL(raw.replace(/^\/+/, ''), base);
-    url.searchParams.set('v', '2');
+    url.searchParams.set('v', '4');
     return url.href;
   } catch {
     return raw;
   }
 }
 
-// Если картинка не загрузилась с первого раза — пробуем ещё раз с другим query.
+// Если PNG не загрузился — пробуем исходный SVG, затем ещё раз с новым query.
 window.addEventListener(
   'error',
   (event) => {
@@ -79,6 +95,9 @@ window.addEventListener(
     img.dataset.retried = '1';
     try {
       const url = new URL(img.src, window.location.href);
+      if (/\.png$/i.test(url.pathname)) {
+        url.pathname = url.pathname.replace(/\.png$/i, '.svg');
+      }
       url.searchParams.set('retry', String(Date.now()));
       img.src = url.href;
     } catch {
