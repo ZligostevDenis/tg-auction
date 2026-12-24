@@ -1,0 +1,13 @@
+node_modules
+.git
+.gitignore
+data
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+Task.md
+test
+README.md
+LICENSE

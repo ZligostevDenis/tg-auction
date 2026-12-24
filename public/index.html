@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1019" />
+    <title>PC Аукцион — комплектующие с торгов</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css?v=2" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">PC</div>
+          <div>
+            <h1>PC Аукцион</h1>
+            <span>комплектующие с торгов</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="balance-chip" id="balanceChip" hidden title="Доступный баланс">
+            <span class="balance-icon">💰</span>
+            <span class="balance-text">
+              <small>Баланс</small>
+              <strong id="balanceValue">—</strong>
+            </span>
+          </div>
+          <div class="user-chip" id="userChip" hidden>
+            <div class="user-avatar" id="userAvatar">?</div>
+            <span class="user-name" id="userName">Гость</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="auth-gate hidden" id="authGate">
+        <div class="brand-mark">PC</div>
+        <h2>Откройте приложение через Telegram</h2>
+        <p>
+          Витрина аукциона работает внутри Telegram Mini App. Запустите бота, нажмите
+          «Открыть витрину аукциона» — и можно делать ставки.
+        </p>
+      </div>
+
+      <main id="mainContent">
+        <section class="hero">
+          <div class="hero-content">
+            <div>
+              <div class="hero-badge"><span class="live-dot"></span> Live-аукцион комплектующих</div>
+              <h2>Собирайте ПК по цене вашей ставки</h2>
+              <p>
+                Видеокарты, процессоры, память и другие комплектующие — с молотка. Перебейте
+                текущую ставку: если вашу ставку перебьют, бот сразу пришлёт уведомление.
+              </p>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong id="statLots">—</strong>
+                <span>активных лотов</span>
+              </div>
+              <div class="hero-stat">
+                <strong id="statBids">—</strong>
+                <span>ставок сделано</span>
+              </div>
+              <div class="hero-stat">
+                <strong id="statMine">—</strong>
+                <span>ваших лидерств</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="toolbar">
+          <div class="toolbar-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Поиск: видеокарта, Ryzen, SSD…"
+                autocomplete="off"
+                aria-label="Поиск по лотам"
+              />
+            </div>
+            <select id="sortSelect" class="sort-select" aria-label="Сортировка">
+              <option value="ending">Скоро завершатся</option>
+              <option value="price-asc">Цена: по возрастанию</option>
+              <option value="price-desc">Цена: по убыванию</option>
+              <option value="bids">Больше ставок</option>
+            </select>
+          </div>
+          <div class="chips" id="chips" role="tablist" aria-label="Категории"></div>
+        </section>
+
+        <section class="grid" id="grid" aria-live="polite">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </section>
+
+        <div class="empty-state hidden" id="emptyState">
+          <strong>Ничего не найдено</strong>
+          Попробуйте изменить запрос или выбрать другую категорию.
+        </div>
+
+        <p class="footer-note">
+          Оплата и доставка обсуждаются с продавцом после победы на аукционе.
+        </p>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav" aria-label="Навигация">
+      <button class="nav-btn active" id="navCatalog" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="3" y="3" width="7" height="7" rx="2" />
+          <rect x="14" y="3" width="7" height="7" rx="2" />
+          <rect x="3" y="14" width="7" height="7" rx="2" />
+          <rect x="14" y="14" width="7" height="7" rx="2" />
+        </svg>
+        <span>Витрина</span>
+      </button>
+      <button class="nav-btn" id="navMyBids" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round" />
+        </svg>
+        <span>Мои ставки</span>
+        <span class="nav-badge hidden" id="myBidsBadge">0</span>
+      </button>
+      <button class="nav-btn" id="navReport" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Отчёт в бот</span>
+      </button>
+    </nav>
+
+    <div class="overlay" id="productOverlay" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="Лот аукциона">
+        <button class="sheet-close" type="button" data-close="product" aria-label="Закрыть">✕</button>
+        <div id="productContent"></div>
+      </div>
+    </div>
+
+    <div class="overlay" id="bidsOverlay" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="Мои ставки">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close" type="button" data-close="bids" aria-label="Закрыть">✕</button>
+        <div id="bidsContent"></div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script type="module" src="/app.js?v=2"></script>
+  </body>
+</html>

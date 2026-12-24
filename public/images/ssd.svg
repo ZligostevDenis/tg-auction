@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Накопитель SSD">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1e33"/>
+      <stop offset="1" stop-color="#070d1c"/>
+    </linearGradient>
+    <linearGradient id="drive" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="0.5" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="410" cy="240" r="245" fill="url(#glow)"/>
+  <g transform="translate(160 130) rotate(-6 240 125)">
+    <rect x="4" y="10" width="480" height="230" rx="20" fill="#020617" opacity="0.6"/>
+    <rect x="0" y="0" width="480" height="230" rx="20" fill="url(#drive)" stroke="#475569" stroke-width="3"/>
+    <rect x="26" y="28" width="428" height="174" rx="13" fill="#0b1220" stroke="#334155" stroke-width="2"/>
+    <rect x="44" y="46" width="150" height="10" rx="5" fill="url(#accent)"/>
+    <text x="44" y="96" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#f8fafc">990 PRO</text>
+    <text x="44" y="124" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#7dd3fc" letter-spacing="3">NVMe M.2 · PCIe 4.0</text>
+    <text x="44" y="176" font-family="Arial, sans-serif" font-size="26" font-weight="800" fill="#e2e8f0">2 TB</text>
+    <g stroke="#94a3b8" stroke-width="2" fill="#1e293b">
+      <rect x="330" y="58" width="104" height="118" rx="8"/>
+      <rect x="344" y="72" width="76" height="38" rx="4"/>
+      <rect x="344" y="120" width="76" height="38" rx="4"/>
+    </g>
+    <g fill="#fbbf24">
+      <rect x="40" y="216" width="30" height="14" rx="3"/>
+      <rect x="408" y="216" width="30" height="14" rx="3"/>
+    </g>
+  </g>
+  <text x="60" y="68" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#e2e8f0" opacity="0.75">PC AUCTION</text>
+  <text x="60" y="452" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#eff6ff">SSD НАКОПИТЕЛЬ</text>
+</svg>
