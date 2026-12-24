@@ -122,48 +122,61 @@ docker run -d --name tg-auction --env-file .env -p 3000:3000 -v tg-auction-data:
 - Код внутри образа лежит в `/usr/src/app`, а `/app/data` отведён под постоянные данные — это совместимо с хостингами, которые монтируют проект в `/app`.
 - Для работы Mini App перед контейнером нужен HTTPS reverse-proxy (Caddy, nginx, Traefik, cloudflared и т.п.), адрес которого указан в `APP_URL`.
 
-## Деплой на Bothosting (бесплатный тариф Spark)
+## Деплой: Bothosting (бот и API) + GitHub Pages (Mini App)
 
-Проект готов к бесплатному хостингу [Bothosting](https://bothosting.dev/ru/hosting/): тариф **Spark** стоит 0 ₽, не требует банковской карты, выдаёт HTTPS-адрес платформы и переменные окружения. Ресурсы Spark: 1 деплой, 256 MB RAM, 512 MB диска, 25% CPU. Чтобы бесплатный деплой не останавливался, достаточно раз в 7 дней заходить в панель под своей учётной записью.
+Бесплатный тариф Bothosting **Spark** (0 ₽, без банковской карты; 1 деплой, 256 MB RAM, 512 MB диска, 25% CPU) отлично подходит для бота и API, но его публичный шлюз добавляет к HTML-страницам заголовок `Content-Security-Policy: sandbox ...` без `allow-same-origin`. Из-за этого браузер блокирует загрузку `app.js` и запросы `fetch` к API с того же домена, и Mini App на адресе Bothosting не работает. Поэтому фронтенд Mini App опубликован отдельно на бесплатном **GitHub Pages** (ветка `gh-pages`), а бот, API и данные работают на Bothosting. API принимает запросы с GitHub Pages по CORS (только разрешённый origin).
 
-> Ограничения Spark: один деплой и общий диск 512 MB. Данные приложения (`data/db.json`) хранятся в файлах деплоя; на Spark доступны автоматические резервные копии файлов (по документации — ежечасно, если узел их поддерживает). Перед рискованными изменениями делайте резервную копию в панели.
+Адреса после настройки:
 
-### Что сделать в Bothosting
+- Mini App (GitHub Pages): `https://zligostevdenis.github.io/tg-auction/`
+- API и бот (Bothosting): `https://tg-auction.bothosting-sites.pages.dev`
 
-1. Убедитесь, что репозиторий отправлен на GitHub: `git push origin main` (`https://github.com/ZligostevDenis/tg-auction`). Секреты в репозиторий не попадают: `.env`, `data/` и `node_modules/` исключены через `.gitignore`.
-2. Зарегистрируйтесь в [панели Bothosting](https://my.bothosting.dev/) (карта не нужна) и выберите бесплатный тариф **Spark**.
-3. Создайте деплой: **Хостинг Node.js → HTTP-приложение или API**.
-4. В разделе **Переменные** (или в поле команды запуска) добавьте:
+> Ограничения Spark: один деплой и общий диск 512 MB. Данные приложения (`data/db.json`) хранятся в файлах деплоя; на Spark доступны автоматические резервные копии файлов (по документации — ежечасно, если узел их поддерживает). Чтобы бесплатный деплой не останавливался, заходите в панель Bothosting хотя бы раз в 7 дней.
+
+### 1. Включите GitHub Pages для Mini App
+
+Ветка `gh-pages` уже создана в репозитории (в её корне лежит содержимое `public/`).
+
+1. Откройте `https://github.com/ZligostevDenis/tg-auction/settings/pages`.
+2. В **Build and deployment → Source** выберите **Deploy from a branch**.
+3. **Branch:** `gh-pages`, папка `/ (root)` → **Save**.
+4. Через 1–2 минуты откройте `https://zligostevdenis.github.io/tg-auction/` — должна открыться витрина аукциона (запросы к API идут на Bothosting).
+
+Если меняете файлы в `public/`, обновляйте ветку `gh-pages` (например, `git subtree push --prefix public origin gh-pages` или через временную ветку).
+
+### 2. Настройте Bothosting (бот и API)
+
+1. В деплое `tg-auction` (**Node.js → HTTP-приложение или API**) в разделе **«Переменные»** укажите:
    ```env
    RUN_COMMAND=npm ci --omit=dev && npm start
    TELEGRAM_BOT_TOKEN=<токен от @BotFather>
-   APP_URL=https://<HTTPS-адрес из Настройки → HTTP-домены>
+   APP_URL=https://zligostevdenis.github.io/tg-auction
    DEV_MODE=false
    DISABLE_BOT_POLLING=false
    ```
-   - Вместо `TELEGRAM_BOT_TOKEN` можно указать `BOT_TOKEN` — поддерживаются оба имени.
-   - `PORT`/`SERVER_PORT` задавать не нужно: Bothosting передаёт порт сам, приложение слушает `0.0.0.0` и берёт `PORT` или `SERVER_PORT`.
-   - `APP_URL` укажите после первого запуска, когда в **Настройки → HTTP-домены** появится HTTPS-адрес платформы. После изменения переменной перезапустите деплой.
-   - При желании можно явно задать `DATA_DIR=./data` (это и так значение по умолчанию; база будет в `./data/db.json`).
-5. Подключите репозиторий: в разделе **Деплой** выберите подключение GitHub (приложение Bothosting или вручную: `GIT_REPO=https://github.com/ZligostevDenis/tg-auction.git`, `GIT_BRANCH=main`, `AUTO_UPDATE=1` в «Переменных»), затем **Развернуть последнюю версию**.
-   - В качестве пути готовности (readiness) укажите `/api/health`, если платформа попросит.
-   - Вебхук Telegram не настраивайте: бот работает через long polling.
-6. После запуска в **Консоли** должны появиться строки:
+   - Вместо `TELEGRAM_BOT_TOKEN` можно указать `BOT_TOKEN`.
+   - `APP_URL` — это адрес Mini App на GitHub Pages; именно его бот ставит кнопкой меню и в кнопки «Открыть витрину».
+   - `PORT` задавать не нужно: Bothosting передаёт назначенный порт в `SERVER_PORT`.
+   - Для GitHub можно добавить `GIT_REPO=https://github.com/ZligostevDenis/tg-auction.git`, `GIT_BRANCH=main`, `AUTO_UPDATE=1` (или подключить репозиторий через приложение Bothosting).
+2. Нажмите **«Сохранить и перезапустить»** / **«Развернуть последнюю версию»**.
+3. В **Консоли** должны появиться строки:
    ```text
    [app] Данные загружены: 10 лотов, ...
-   [app] Сервер запущен: http://0.0.0.0:<порт>
-   [app] Публичный URL Mini App (APP_URL): https://<ваш-адрес>
+   [app] Сервер запущен: host=0.0.0.0, port=<порт>
+   [app] Публичный URL Mini App (APP_URL): https://zligostevdenis.github.io/tg-auction
    [bot] Бот @my_pc_auction_bot запущен (long polling).
    ```
-7. Откройте `https://<ваш-адрес>/api/health` — должен вернуться `{"status":"ok",...}`. Затем откройте бота, отправьте `/start` и нажмите «Открыть витрину аукциона».
-8. **Остановите локальные процессы** `node src/server.js` и `cloudflared`: два long polling одновременно дают `409 Conflict` и мешают друг другу. После переноса компьютер можно выключать.
+4. Проверьте API: `https://tg-auction.bothosting-sites.pages.dev/api/health` → `{"status":"ok",...}`.
+5. Откройте бота, отправьте `/start` заново и нажмите «Открыть витрину аукциона». При старте бот сам обновляет кнопку меню Telegram на `APP_URL` (старый адрес `trycloudflare` больше не используется).
+6. **Остановите локальные процессы** `node src/server.js` и `cloudflared`: два long polling одновременно дают `409 Conflict` и мешают друг другу.
 
 ## Переменные окружения
 
 | Переменная | По умолчанию | Описание |
 | --- | --- | --- |
 | `BOT_TOKEN` | — | Токен бота от @BotFather. Обязателен (кроме `DEV_MODE=true`). Также поддерживается имя `TELEGRAM_BOT_TOKEN` |
-| `APP_URL` | `http://localhost:3000` | Публичный URL Mini App. Для Telegram нужен `https://`. На Bothosting задаётся вручную; можно не задавать, если передан `DOMAIN` |
+| `APP_URL` | `http://localhost:3000` | Публичный URL Mini App. Для Telegram нужен `https://`. В продакшене — адрес GitHub Pages (`https://zligostevdenis.github.io/tg-auction`); бот использует его для кнопок и меню |
+| `ALLOWED_ORIGINS` | GitHub Pages + адреса Bothosting | Дополнительные origins для CORS через запятую (origin фронтенда Mini App и так добавляется из `APP_URL`) |
 | `DOMAIN` | — | Домен, если платформа передаёт его в этой переменной (например, Bothost). Используется, если `APP_URL` не задан |
 | `HOST` | `0.0.0.0` | Интерфейс, на котором слушает HTTP-сервер |
 | `PORT` | `3000` | Порт HTTP-сервера. Bothosting и Bothost передают его автоматически |
