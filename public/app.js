@@ -1,6 +1,17 @@
 const tg = window.Telegram?.WebApp;
 const initData = tg?.initData || '';
 
+// На GitHub Pages фронтенд обращается к API на Bothosting; локально — к своему origin.
+function resolveApiBase() {
+  const configured = String(window.AUCTION_API_BASE || '').replace(/\/+$/, '');
+  if (configured) return configured;
+  if (/\.github\.io$/i.test(window.location.hostname)) {
+    return 'https://tg-auction.bothosting-sites.pages.dev';
+  }
+  return '';
+}
+const API_BASE = resolveApiBase();
+
 const state = {
   user: null,
   products: [],
@@ -44,7 +55,14 @@ function imageUrl(path) {
   const raw = String(path || '');
   if (!raw) return '';
   try {
-    const url = new URL(raw, window.location.origin);
+    if (/^https?:\/\//i.test(raw)) {
+      const url = new URL(raw);
+      url.searchParams.set('v', '2');
+      return url.href;
+    }
+    // Пути вроде /images/gpu.svg или images/gpu.svg работают и в корне, и в подпапке GitHub Pages.
+    const base = new URL('./', window.location.href);
+    const url = new URL(raw.replace(/^\/+/, ''), base);
     url.searchParams.set('v', '2');
     return url.href;
   } catch {
@@ -128,7 +146,7 @@ async function api(path, options = {}) {
   const devUser = new URLSearchParams(window.location.search).get('dev_user');
   if (!initData && devUser) headers['X-Dev-User-Id'] = devUser;
   if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
-  const response = await fetch(path, { ...options, headers });
+  const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
   let payload = null;
   try {
     payload = await response.json();

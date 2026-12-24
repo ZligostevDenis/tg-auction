@@ -32,9 +32,33 @@ function resolveDataFile() {
   return './data/db.json';
 }
 
+function parseOrigins(value) {
+  return String(value || '')
+    .split(',')
+    .map((item) => item.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+}
+
+function resolveAllowedOrigins(appUrl) {
+  const origins = new Set(parseOrigins(process.env.ALLOWED_ORIGINS));
+  try {
+    origins.add(new URL(appUrl).origin);
+  } catch {
+    // ignore invalid APP_URL
+  }
+  // GitHub Pages (статический фронтенд Mini App) и адреса Bothosting.
+  origins.add('https://zligostevdenis.github.io');
+  origins.add('https://tg-auction.bothosting-sites.pages.dev');
+  origins.add('https://tg-auction.bothosting.win');
+  return [...origins];
+}
+
+const appUrl = resolveAppUrl();
+
 export const config = {
   botToken: (process.env.BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '').trim(),
-  appUrl: resolveAppUrl(),
+  appUrl,
+  allowedOrigins: resolveAllowedOrigins(appUrl),
   host: (process.env.HOST || '0.0.0.0').trim() || '0.0.0.0',
   // Bothosting передаёт назначенный платформой порт в SERVER_PORT — он важнее PORT.
   port: Number(process.env.SERVER_PORT || process.env.PORT || 3000),

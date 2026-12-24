@@ -98,6 +98,29 @@ export function createApp({ config, store, botService = null, logger = console }
 
   app.use(express.json({ limit: '16kb' }));
 
+  // CORS для Mini App, размещённого на GitHub Pages: API находится на Bothosting.
+  const allowedOrigins = new Set(config.allowedOrigins || []);
+  app.use('/api', (req, res, next) => {
+    const origin = req.get('origin');
+    if (origin) {
+      res.setHeader('Vary', 'Origin');
+      if (allowedOrigins.has(origin)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+        res.setHeader(
+          'Access-Control-Allow-Headers',
+          'Content-Type, X-Telegram-Init-Data, X-Dev-User-Id, X-Dev-User-Name, Authorization',
+        );
+        res.setHeader('Access-Control-Max-Age', '600');
+      }
+    }
+    if (req.method === 'OPTIONS') {
+      res.status(204).end();
+      return;
+    }
+    next();
+  });
+
   const apiLimiter = createRateLimiter({
     windowMs: 60_000,
     max: 120,

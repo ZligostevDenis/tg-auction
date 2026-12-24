@@ -297,7 +297,8 @@ test('HTTP API requires Telegram auth, accepts bids and triggers outbid/report n
   };
   const config = {
     botToken: token,
-    appUrl: 'https://auction.example.com',
+    appUrl: 'https://zligostevdenis.github.io/tg-auction',
+    allowedOrigins: ['https://zligostevdenis.github.io'],
     devMode: false,
     initDataMaxAgeSeconds: 3600,
     auctionSnipeWindowMs: 120000,
@@ -431,9 +432,36 @@ test('HTTP API requires Telegram auth, accepts bids and triggers outbid/report n
     assert.match(page.headers.get('content-security-policy') || '', /default-src 'self'/);
     assert.match(await page.text(), /PC Аукцион/);
 
-    const apiResponse = await fetch(`${baseUrl}/api/health`);
+    const apiResponse = await fetch(`${baseUrl}/api/health`, {
+      headers: { Origin: 'https://zligostevdenis.github.io' },
+    });
     assert.equal(apiResponse.status, 200);
     assert.equal(apiResponse.headers.get('cache-control'), 'no-store');
+    assert.equal(
+      apiResponse.headers.get('access-control-allow-origin'),
+      'https://zligostevdenis.github.io',
+    );
+
+    const preflight = await fetch(`${baseUrl}/api/products/rtx-5070-ti/bids`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://zligostevdenis.github.io',
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'content-type,x-telegram-init-data',
+      },
+    });
+    assert.equal(preflight.status, 204);
+    assert.equal(
+      preflight.headers.get('access-control-allow-origin'),
+      'https://zligostevdenis.github.io',
+    );
+    assert.match(preflight.headers.get('access-control-allow-headers') || '', /X-Telegram-Init-Data/i);
+
+    const forbiddenOrigin = await fetch(`${baseUrl}/api/health`, {
+      headers: { Origin: 'https://evil.example' },
+    });
+    assert.equal(forbiddenOrigin.status, 200);
+    assert.equal(forbiddenOrigin.headers.get('access-control-allow-origin'), null);
   } finally {
     await new Promise((resolve) => server.close(resolve));
     fs.rmSync(file, { force: true });
