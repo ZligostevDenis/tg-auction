@@ -79,7 +79,7 @@ function imageUrl(path) {
     if (/\.svg$/i.test(url.pathname)) {
       url.pathname = url.pathname.replace(/\.svg$/i, '.png');
     }
-    url.searchParams.set('v', '4');
+    url.searchParams.set('v', '5');
     return url.href;
   } catch {
     return raw;

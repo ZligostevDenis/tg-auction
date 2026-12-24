@@ -50,6 +50,8 @@ function resolveAllowedOrigins(appUrl) {
   origins.add('https://zligostevdenis.github.io');
   origins.add('https://tg-auction.bothosting-sites.pages.dev');
   origins.add('https://tg-auction.bothosting.win');
+  // Шлюз Bothosting отдаёт страницы в CSP sandbox, поэтому их origin для браузера — opaque "null".
+  origins.add('null');
   return [...origins];
 }
 

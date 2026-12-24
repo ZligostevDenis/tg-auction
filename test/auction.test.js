@@ -298,7 +298,7 @@ test('HTTP API requires Telegram auth, accepts bids and triggers outbid/report n
   const config = {
     botToken: token,
     appUrl: 'https://zligostevdenis.github.io/tg-auction',
-    allowedOrigins: ['https://zligostevdenis.github.io'],
+    allowedOrigins: ['https://zligostevdenis.github.io', 'null'],
     devMode: false,
     initDataMaxAgeSeconds: 3600,
     auctionSnipeWindowMs: 120000,
@@ -462,6 +462,13 @@ test('HTTP API requires Telegram auth, accepts bids and triggers outbid/report n
     });
     assert.equal(forbiddenOrigin.status, 200);
     assert.equal(forbiddenOrigin.headers.get('access-control-allow-origin'), null);
+
+    // Bothosting добавляет CSP sandbox, поэтому запросы со страницы приходят с Origin: null.
+    const sandboxedOrigin = await fetch(`${baseUrl}/api/health`, {
+      headers: { Origin: 'null' },
+    });
+    assert.equal(sandboxedOrigin.status, 200);
+    assert.equal(sandboxedOrigin.headers.get('access-control-allow-origin'), 'null');
   } finally {
     await new Promise((resolve) => server.close(resolve));
     fs.rmSync(file, { force: true });
