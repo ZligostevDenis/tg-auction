@@ -1,7 +1,7 @@
 FROM node:24-alpine
 
 ENV NODE_ENV=production
-# Код лежит вне /app: на Bothost каталог /app монтируется с исходниками из Git,
+# Код лежит вне /app: на некоторых хостингах каталог /app монтируется с исходниками из Git,
 # а постоянные данные должны находиться в /app/data.
 WORKDIR /usr/src/app
 
