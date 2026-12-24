@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Блок питания">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#231a10"/>
+      <stop offset="1" stop-color="#0a1020"/>
+    </linearGradient>
+    <linearGradient id="psu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f3f46"/>
+      <stop offset="0.5" stop-color="#18181b"/>
+      <stop offset="1" stop-color="#27272a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="420" cy="240" r="240" fill="url(#glow)"/>
+  <g transform="translate(170 140) rotate(-4 230 115)">
+    <rect x="4" y="10" width="460" height="220" rx="18" fill="#020617" opacity="0.6"/>
+    <rect x="0" y="0" width="460" height="220" rx="18" fill="url(#psu)" stroke="#52525b" stroke-width="3"/>
+    <circle cx="155" cy="110" r="82" fill="#0f172a" stroke="#71717a" stroke-width="4"/>
+    <g fill="none" stroke="#a1a1aa" stroke-width="4" opacity="0.8">
+      <circle cx="155" cy="110" r="64"/>
+      <circle cx="155" cy="110" r="42"/>
+      <path d="M155 28v164M73 110h164M97 52l116 116M213 52L97 168"/>
+    </g>
+    <circle cx="155" cy="110" r="15" fill="#fbbf24" opacity="0.9"/>
+    <text x="336" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fbbf24" letter-spacing="2">CORSAIR</text>
+    <text x="336" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="800" fill="#f4f4f5">RM850x</text>
+    <text x="336" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="600" fill="#a1a1aa" letter-spacing="2">850W · 80 PLUS GOLD</text>
+    <g fill="#0f172a" stroke="#52525b">
+      <rect x="270" y="176" width="130" height="26" rx="5"/>
+      <circle cx="40" cy="40" r="5"/><circle cx="40" cy="180" r="5"/><circle cx="420" cy="40" r="5"/><circle cx="420" cy="180" r="5"/>
+    </g>
+  </g>
+  <text x="60" y="68" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#fef3c7" opacity="0.75">PC AUCTION</text>
+  <text x="60" y="452" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#fffbeb">БЛОК ПИТАНИЯ</text>
+</svg>

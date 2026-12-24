@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Материнская плата">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f1b"/>
+      <stop offset="1" stop-color="#07111b"/>
+    </linearGradient>
+    <linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123c34"/>
+      <stop offset="1" stop-color="#0a211f"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="420" cy="230" r="250" fill="url(#glow)"/>
+  <g transform="translate(140 85) rotate(-3 260 165)">
+    <rect x="6" y="8" width="520" height="330" rx="18" fill="#020617" opacity="0.55"/>
+    <rect x="0" y="0" width="520" height="330" rx="18" fill="url(#pcb)" stroke="#1f6f5c" stroke-width="3"/>
+    <g stroke="#34d399" stroke-width="1.2" opacity="0.3" fill="none">
+      <path d="M40 60h140v80h80M260 60h150M40 240h90v40h120M400 240h80v40M330 30v100M120 200v90"/>
+    </g>
+    <rect x="32" y="28" width="70" height="150" rx="7" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <rect x="48" y="38" width="38" height="130" rx="4" fill="#94a3b8"/>
+    <g fill="#0f172a">
+      <rect x="132" y="34" width="16" height="150" rx="4"/>
+      <rect x="156" y="34" width="16" height="150" rx="4"/>
+      <rect x="180" y="34" width="16" height="150" rx="4"/>
+      <rect x="204" y="34" width="16" height="150" rx="4"/>
+    </g>
+    <g fill="#cbd5e1">
+      <rect x="136" y="48" width="8" height="20" rx="2"/><rect x="160" y="48" width="8" height="20" rx="2"/><rect x="184" y="48" width="8" height="20" rx="2"/><rect x="208" y="48" width="8" height="20" rx="2"/>
+      <rect x="136" y="148" width="8" height="20" rx="2"/><rect x="160" y="148" width="8" height="20" rx="2"/><rect x="184" y="148" width="8" height="20" rx="2"/><rect x="208" y="148" width="8" height="20" rx="2"/>
+    </g>
+    <rect x="262" y="32" width="96" height="96" rx="10" fill="url(#metal)" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="310" y="86" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#0f172a">AM5</text>
+    <rect x="380" y="32" width="110" height="28" rx="6" fill="#0f172a" stroke="#475569"/>
+    <rect x="380" y="72" width="110" height="28" rx="6" fill="#0f172a" stroke="#475569"/>
+    <rect x="380" y="112" width="110" height="28" rx="6" fill="#0f172a" stroke="#475569"/>
+    <rect x="44" y="236" width="190" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+    <rect x="44" y="272" width="190" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+    <rect x="44" y="296" width="110" height="16" rx="4" fill="#334155"/>
+    <circle cx="430" cy="250" r="40" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+    <text x="430" y="256" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="800" fill="#6ee7b7">X870E</text>
+    <rect x="330" y="218" width="52" height="68" rx="6" fill="#1e293b" stroke="#475569"/>
+    <g fill="#22d3ee">
+      <circle cx="356" cy="238" r="5"/><circle cx="356" cy="258" r="5"/><circle cx="356" cy="276" r="5"/>
+    </g>
+    <g fill="#e2e8f0" opacity="0.85">
+      <rect x="42" y="222" width="26" height="8" rx="2"/>
+      <circle cx="490" cy="300" r="7"/><circle cx="466" cy="300" r="7"/>
+    </g>
+  </g>
+  <text x="60" y="68" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#e2e8f0" opacity="0.75">PC AUCTION</text>
+  <text x="60" y="452" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#ecfdf5">МАТЕРИНСКАЯ ПЛАТА</text>
+</svg>
