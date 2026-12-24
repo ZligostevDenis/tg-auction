@@ -36,7 +36,8 @@ export const config = {
   botToken: (process.env.BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '').trim(),
   appUrl: resolveAppUrl(),
   host: (process.env.HOST || '0.0.0.0').trim() || '0.0.0.0',
-  port: Number(process.env.PORT || process.env.SERVER_PORT || 3000),
+  // Bothosting передаёт назначенный платформой порт в SERVER_PORT — он важнее PORT.
+  port: Number(process.env.SERVER_PORT || process.env.PORT || 3000),
   dataFile: resolveDataFile(),
   devMode: envBool(process.env.DEV_MODE),
   disableBotPolling: envBool(process.env.DISABLE_BOT_POLLING),

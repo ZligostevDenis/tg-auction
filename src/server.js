@@ -56,7 +56,7 @@ async function main() {
   closeExpired();
 
   const server = app.listen(config.port, config.host, () => {
-    console.log(`[app] Сервер запущен: http://${config.host}:${config.port}`);
+    console.log(`[app] Сервер запущен: host=${config.host}, port=${config.port}`);
     console.log(`[app] Публичный URL Mini App (APP_URL): ${config.appUrl}`);
     if (config.devMode) {
       console.warn('[app] ВНИМАНИЕ: включён DEV_MODE — не используйте его в продакшене.');
